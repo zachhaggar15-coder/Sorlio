@@ -57,6 +57,8 @@ const EXPECTED_PAGES = [
   ...EXPECTED_ARTICLES.map((s) => `/${s}/`),
 ];
 // External hosts that may legitimately be linked.
+const A2_MARKET_GUIDE = '/a2-french-reading-practice/';
+const A2_MARKET_READER_URL = 'https://sorlio.site/reader/starter-a2-046';
 const ALLOWED_EXTERNAL_HOSTS = ['play.google.com', 'www.duolingo.com', 'www.coe.int'];
 const FORBIDDEN_STRINGS = ['guides.sorlio.site', 'googletagmanager', 'google-analytics', 'fbq(', 'hotjar', 'TODO', 'lorem ipsum', 'PLACEHOLDER'];
 
@@ -167,10 +169,10 @@ for (const p of EXPECTED_PAGES) {
         check(targetHtml.includes(`id="${hash}"`), `${p} links to missing anchor ${href}`);
       }
     } else if (href.startsWith('#')) {
-      check(html.includes(`id="${href.slice(1)}"`), `${p} has in-page link to missing anchor ${href}`);
+      check(html.includes(`id="${decodeURIComponent(href.slice(1))}"`), `${p} has in-page link to missing anchor ${href}`);
     } else if (/^https?:\/\//.test(href)) {
       const host = new URL(href).host;
-      check(ALLOWED_EXTERNAL_HOSTS.includes(host), `${p} links to unapproved external host ${host}`);
+      check(ALLOWED_EXTERNAL_HOSTS.includes(host) || (p === A2_MARKET_GUIDE && href === A2_MARKET_READER_URL), `${p} links to unapproved external host ${host}`);
       const anchor = html.match(new RegExp(`<a[^>]*href="${href.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}"[^>]*>`));
       // noopener only matters for links that open a new tab; none should do that without it.
       check(!anchor || !anchor[0].includes('target="_blank"') || /rel="[^"]*noopener/.test(anchor[0]), `${p} new-tab link to ${host} has rel="noopener"`);
@@ -193,6 +195,12 @@ for (const p of EXPECTED_PAGES) {
     const ldCount = faqBlock ? (faqBlock[0].match(/"@type":"Question"/g) || []).length : 0;
     check(ldCount > 0, `${p} has FAQPage structured data for its visible FAQ`);
     check(ldCount === visibleItems, `${p} FAQPage data (${ldCount}) matches visible FAQ items (${visibleItems})`);
+  }
+
+  if (p === A2_MARKET_GUIDE) {
+    check(/<details>\s*<summary>Show the eight answers/.test(html), `${p} hides answers behind a native disclosure`);
+    check(/<div lang="fr">/.test(html), `${p} identifies the French passage for assistive technology`);
+    check(html.includes(`href="${A2_MARKET_READER_URL}"`), `${p} links to the matched market lesson`);
   }
 
   // Article-specific content checks
