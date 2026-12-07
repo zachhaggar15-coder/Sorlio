@@ -59,4 +59,4 @@ The future *je te rejoindrai* means “I will meet you there”. The preceding *
 
 Write two sentences accepting lunch at midday, or propose a different plan. For example: *Midi me convient. On peut déjeuner près de la gare avant l'exposition.* Then check that your reply answers the practical question: where and when will you meet?
 
-For a narrative with different comprehension questions, continue with [B1 reading exercises](/b1-french-reading-exercises/). The [guide to French linking words](/french-linking-words/) explains signals such as *en revanche* that help you follow a writer's argument.
+For a shorter story at A2, try the [Sunday market reading exercise](/a2-french-reading-practice/). If you want a harder narrative, continue with [B1 reading exercises](/b1-french-reading-exercises/). The [guide to French linking words](/french-linking-words/) explains signals such as *en revanche* that help you follow a writer's argument.
