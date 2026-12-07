@@ -58,6 +58,6 @@ Consider *fermé* again. If a notice says *fermé sauf le dimanche*, the excepti
 
 ## Put the routine to work
 
-Read the [A2 train timetable exercise](/french-train-timetable-reading-practice/) and identify the words that indicate a change. Then try the [French email exercise](/french-email-reading-practice/) and find a phrase that introduces an alternative. For a longer routine, see [how to improve French reading comprehension](/improve-french-reading-comprehension/) and [how to remember vocabulary](/how-to-remember-french-vocabulary/).
+Start with the [A2 market story](/a2-french-reading-practice/) and work out what Claire buys to carry her shopping before you look up *en osier*. Then read the [A2 train timetable exercise](/french-train-timetable-reading-practice/) and identify the words that indicate a change. Then try the [French email exercise](/french-email-reading-practice/) and find a phrase that introduces an alternative. For a longer routine, see [how to improve French reading comprehension](/improve-french-reading-comprehension/) and [how to remember vocabulary](/how-to-remember-french-vocabulary/).
 
 Sorlio offers tap-to-look-up help and saved-word review while reading. The exercises above work equally well with a dictionary and notebook; use whichever makes it easier to keep reading.
